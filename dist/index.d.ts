@@ -2,4 +2,4 @@ export { ChangelogKitConfig, ChangelogKitResolvedConfig, CommitInfo, CoverageSli
 export { ChangelogEntry, ChangelogFile, ChangelogRegistry, ChangelogRegistryEntry, changelogEntrySchema, changelogFileSchema, changelogRegistryEntrySchema, changelogRegistrySchema } from './schemas/index.js';
 export { ChangelogList, ChangelogListLabels, ChangelogListProps } from './react/index.js';
 import 'zod';
-import 'react/jsx-runtime';
+import 'react';
