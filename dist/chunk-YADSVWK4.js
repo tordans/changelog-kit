@@ -1,4 +1,4 @@
-import { changelogRegistrySchema } from './chunk-MWID7EK6.js';
+import { changelogRegistrySchema } from './chunk-AU7Z5ZR4.js';
 import path2 from 'path';
 import { spawn } from 'child_process';
 import { readFile, mkdir, writeFile } from 'fs/promises';
@@ -772,5 +772,5 @@ async function verifyChangelog(projectRoot, config) {
 }
 
 export { DEFAULT_JSON_PATH, DEFAULT_MARKDOWN_PATH, DEFAULT_REGISTRY_PATH, buildChangelog, cleanupRegistryStaleRefs, isChangelogOnlyCommit, isChangelogOnlyFromPaths, isChangelogOnlyPath, isChangelogOptOutCommit, isChangelogOptOutFromCommit, isChangelogOptOutText, isIgnoredByTerms, isIgnoredCommit, isIgnoredFromCommit, listCommitChangedPaths, listCommitsChangedPathsBatch, listFirstParentHeadHistory, monthKeyFromIsoDate, normalizePathForGit, parseNameOnlyChunkMarkerLogStdout, parsePostRewriteStdin, prefillChangelog, readCommitInfo, readCommitsInfoBatch, readRegistry, remapRegistryRefs, resolveCommitRef, resolveConfig, runGit, runRegistryCleanupAndPersist, runRegistryRemapAndPersist, shortHash, sliceCommitsSinceAnchor, verifyChangelog, writeRegistry };
-//# sourceMappingURL=chunk-GVRSEU27.js.map
-//# sourceMappingURL=chunk-GVRSEU27.js.map
+//# sourceMappingURL=chunk-YADSVWK4.js.map
+//# sourceMappingURL=chunk-YADSVWK4.js.map

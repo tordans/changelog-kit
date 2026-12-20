@@ -23,7 +23,7 @@ var changelogRegistryEntryInputSchema = z.object({
 }).transform((entry) => ({
   hide: entry.hide ?? false,
   refs: entry.refs,
-  descriptionMd: entry.descriptionMd
+  ...entry.descriptionMd === void 0 ? {} : { descriptionMd: entry.descriptionMd }
 })).pipe(changelogRegistryEntrySchema);
 var changelogRegistrySchema = z.object({
   entries: z.array(changelogRegistryEntryInputSchema)
@@ -46,5 +46,5 @@ var changelogFileSchema = z.object({
 });
 
 export { changelogEntrySchema, changelogFileSchema, changelogRegistryEntrySchema, changelogRegistrySchema };
-//# sourceMappingURL=chunk-MWID7EK6.js.map
-//# sourceMappingURL=chunk-MWID7EK6.js.map
+//# sourceMappingURL=chunk-AU7Z5ZR4.js.map
+//# sourceMappingURL=chunk-AU7Z5ZR4.js.map

@@ -296,7 +296,7 @@ var changelogRegistryEntryInputSchema = z.object({
 }).transform((entry) => ({
   hide: entry.hide ?? false,
   refs: entry.refs,
-  descriptionMd: entry.descriptionMd
+  ...entry.descriptionMd === void 0 ? {} : { descriptionMd: entry.descriptionMd }
 })).pipe(changelogRegistryEntrySchema);
 var changelogRegistrySchema = z.object({
   entries: z.array(changelogRegistryEntryInputSchema)

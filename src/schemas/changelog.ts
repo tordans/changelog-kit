@@ -28,7 +28,7 @@ const changelogRegistryEntryInputSchema = z
   .transform((entry) => ({
     hide: entry.hide ?? false,
     refs: entry.refs,
-    descriptionMd: entry.descriptionMd,
+    ...(entry.descriptionMd === undefined ? {} : { descriptionMd: entry.descriptionMd }),
   }))
   .pipe(changelogRegistryEntrySchema)
 

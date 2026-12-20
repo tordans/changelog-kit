@@ -1,179 +1,57 @@
 import { z } from 'zod';
 
-declare const changelogRegistryEntrySchema: z.ZodDiscriminatedUnion<"hide", [z.ZodObject<{
+declare const changelogRegistryEntrySchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
     hide: z.ZodLiteral<false>;
-    refs: z.ZodArray<z.ZodString, "many">;
+    refs: z.ZodArray<z.ZodString>;
     descriptionMd: z.ZodString;
-}, "strip", z.ZodTypeAny, {
-    hide: false;
-    refs: string[];
-    descriptionMd: string;
-}, {
-    hide: false;
-    refs: string[];
-    descriptionMd: string;
-}>, z.ZodObject<{
+}, z.core.$strip>, z.ZodObject<{
     hide: z.ZodLiteral<true>;
-    refs: z.ZodArray<z.ZodString, "many">;
+    refs: z.ZodArray<z.ZodString>;
     descriptionMd: z.ZodOptional<z.ZodNever>;
-}, "strip", z.ZodTypeAny, {
-    hide: true;
-    refs: string[];
-    descriptionMd?: undefined;
-}, {
-    hide: true;
-    refs: string[];
-    descriptionMd?: undefined;
-}>]>;
+}, z.core.$strip>], "hide">;
 declare const changelogRegistrySchema: z.ZodObject<{
-    entries: z.ZodArray<z.ZodPipeline<z.ZodEffects<z.ZodObject<{
+    entries: z.ZodArray<z.ZodPipe<z.ZodPipe<z.ZodObject<{
         hide: z.ZodOptional<z.ZodBoolean>;
-        refs: z.ZodArray<z.ZodString, "many">;
+        refs: z.ZodArray<z.ZodString>;
         descriptionMd: z.ZodOptional<z.ZodString>;
-    }, "strip", z.ZodTypeAny, {
-        refs: string[];
-        hide?: boolean | undefined;
+    }, z.core.$strip>, z.ZodTransform<{
         descriptionMd?: string | undefined;
-    }, {
-        refs: string[];
-        hide?: boolean | undefined;
-        descriptionMd?: string | undefined;
-    }>, {
         hide: boolean;
         refs: string[];
-        descriptionMd: string | undefined;
     }, {
         refs: string[];
         hide?: boolean | undefined;
         descriptionMd?: string | undefined;
-    }>, z.ZodDiscriminatedUnion<"hide", [z.ZodObject<{
+    }>>, z.ZodDiscriminatedUnion<[z.ZodObject<{
         hide: z.ZodLiteral<false>;
-        refs: z.ZodArray<z.ZodString, "many">;
+        refs: z.ZodArray<z.ZodString>;
         descriptionMd: z.ZodString;
-    }, "strip", z.ZodTypeAny, {
-        hide: false;
-        refs: string[];
-        descriptionMd: string;
-    }, {
-        hide: false;
-        refs: string[];
-        descriptionMd: string;
-    }>, z.ZodObject<{
+    }, z.core.$strip>, z.ZodObject<{
         hide: z.ZodLiteral<true>;
-        refs: z.ZodArray<z.ZodString, "many">;
+        refs: z.ZodArray<z.ZodString>;
         descriptionMd: z.ZodOptional<z.ZodNever>;
-    }, "strip", z.ZodTypeAny, {
-        hide: true;
-        refs: string[];
-        descriptionMd?: undefined;
-    }, {
-        hide: true;
-        refs: string[];
-        descriptionMd?: undefined;
-    }>]>>, "many">;
-}, "strip", z.ZodTypeAny, {
-    entries: ({
-        hide: false;
-        refs: string[];
-        descriptionMd: string;
-    } | {
-        hide: true;
-        refs: string[];
-        descriptionMd?: undefined;
-    })[];
-}, {
-    entries: {
-        refs: string[];
-        hide?: boolean | undefined;
-        descriptionMd?: string | undefined;
-    }[];
-}>;
+    }, z.core.$strip>], "hide">>>;
+}, z.core.$strip>;
 declare const changelogEntrySchema: z.ZodObject<{
-    refs: z.ZodArray<z.ZodString, "many">;
-    refsDisplay: z.ZodArray<z.ZodString, "many">;
+    refs: z.ZodArray<z.ZodString>;
+    refsDisplay: z.ZodArray<z.ZodString>;
     descriptionMd: z.ZodString;
     committedAtIso: z.ZodString;
     committedAtShort: z.ZodString;
-}, "strip", z.ZodTypeAny, {
-    committedAtIso: string;
-    refs: string[];
-    descriptionMd: string;
-    refsDisplay: string[];
-    committedAtShort: string;
-}, {
-    committedAtIso: string;
-    refs: string[];
-    descriptionMd: string;
-    refsDisplay: string[];
-    committedAtShort: string;
-}>;
+}, z.core.$strip>;
 declare const changelogFileSchema: z.ZodObject<{
     generatedAt: z.ZodString;
     months: z.ZodArray<z.ZodObject<{
         month: z.ZodString;
         entries: z.ZodArray<z.ZodObject<{
-            refs: z.ZodArray<z.ZodString, "many">;
-            refsDisplay: z.ZodArray<z.ZodString, "many">;
+            refs: z.ZodArray<z.ZodString>;
+            refsDisplay: z.ZodArray<z.ZodString>;
             descriptionMd: z.ZodString;
             committedAtIso: z.ZodString;
             committedAtShort: z.ZodString;
-        }, "strip", z.ZodTypeAny, {
-            committedAtIso: string;
-            refs: string[];
-            descriptionMd: string;
-            refsDisplay: string[];
-            committedAtShort: string;
-        }, {
-            committedAtIso: string;
-            refs: string[];
-            descriptionMd: string;
-            refsDisplay: string[];
-            committedAtShort: string;
-        }>, "many">;
-    }, "strip", z.ZodTypeAny, {
-        entries: {
-            committedAtIso: string;
-            refs: string[];
-            descriptionMd: string;
-            refsDisplay: string[];
-            committedAtShort: string;
-        }[];
-        month: string;
-    }, {
-        entries: {
-            committedAtIso: string;
-            refs: string[];
-            descriptionMd: string;
-            refsDisplay: string[];
-            committedAtShort: string;
-        }[];
-        month: string;
-    }>, "many">;
-}, "strip", z.ZodTypeAny, {
-    generatedAt: string;
-    months: {
-        entries: {
-            committedAtIso: string;
-            refs: string[];
-            descriptionMd: string;
-            refsDisplay: string[];
-            committedAtShort: string;
-        }[];
-        month: string;
-    }[];
-}, {
-    generatedAt: string;
-    months: {
-        entries: {
-            committedAtIso: string;
-            refs: string[];
-            descriptionMd: string;
-            refsDisplay: string[];
-            committedAtShort: string;
-        }[];
-        month: string;
-    }[];
-}>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>>;
+}, z.core.$strip>;
 type ChangelogRegistryEntry = z.infer<typeof changelogRegistryEntrySchema>;
 type ChangelogRegistry = z.infer<typeof changelogRegistrySchema>;
 type ChangelogEntry = z.infer<typeof changelogEntrySchema>;
