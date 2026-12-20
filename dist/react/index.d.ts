@@ -1,4 +1,4 @@
-import * as react_jsx_runtime from 'react/jsx-runtime';
+import * as react from 'react';
 import { ChangelogFile } from '../schemas/index.js';
 import 'zod';
 
@@ -11,6 +11,6 @@ type ChangelogListProps = {
     labels?: Partial<ChangelogListLabels>;
     className?: string;
 };
-declare function ChangelogList({ data, commitUrl, labels, className }: ChangelogListProps): react_jsx_runtime.JSX.Element;
+declare function ChangelogList({ data, commitUrl, labels, className }: ChangelogListProps): react.JSX.Element;
 
 export { ChangelogList, type ChangelogListLabels, type ChangelogListProps };
