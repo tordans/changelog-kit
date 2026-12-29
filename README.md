@@ -123,7 +123,8 @@ With no phase flags in a TTY, `changelog` opens an interactive menu. In CI or wh
 
 ## Development
 
-- `bun test` runs unit checks (predicate semantics, git stdout parsing, CLI argv parsing).
+- `bun run test-run` runs unit checks with `bun test` (predicate semantics, git stdout parsing, CLI argv parsing).
+- `bun run check` type-checks, lints, formats and tests; `bun run build` writes `dist/`, which is committed.
 - `bun run bench:prefill` prints a coarse wall-clock time for `prefillChangelog` on the repo in `process.cwd()` (creates a disposable empty registry next to `--registry-path`). Compare against an older checkout with `hyperfine 'bun run bench:prefill'` or `git worktree`.
 
 ## Shared Agent Skill
