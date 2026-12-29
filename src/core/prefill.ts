@@ -1,8 +1,8 @@
 import type { ChangelogRegistryEntry } from '../schemas'
 import {
   isChangelogOnlyFromPaths,
-  isIgnoredFromCommit,
   isChangelogOptOutFromCommit,
+  isIgnoredFromCommit,
   shortHash,
   sliceCommitsSinceAnchor,
 } from './changelog'
@@ -11,11 +11,11 @@ import type { ChangelogKitConfig } from './config'
 import { resolveConfig } from './config'
 import type { CommitInfo } from './git'
 import {
-  listCommitsChangedPathsBatch,
   listCommitChangedPaths,
+  listCommitsChangedPathsBatch,
   listFirstParentHeadHistory,
-  readCommitsInfoBatch,
   readCommitInfo,
+  readCommitsInfoBatch,
   resolveCommitRef,
 } from './git'
 import { readRegistry, writeRegistry } from './registry'

@@ -1,9 +1,9 @@
 import path from 'node:path'
 
 import {
-  isIgnoredCommit,
   isChangelogOnlyCommit,
   isChangelogOptOutCommit,
+  isIgnoredCommit,
   shortHash,
   sliceCommitsSinceAnchor,
 } from './changelog'

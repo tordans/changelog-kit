@@ -772,5 +772,5 @@ async function verifyChangelog(projectRoot, config) {
 }
 
 export { DEFAULT_JSON_PATH, DEFAULT_MARKDOWN_PATH, DEFAULT_REGISTRY_PATH, buildChangelog, cleanupRegistryStaleRefs, isChangelogOnlyCommit, isChangelogOnlyFromPaths, isChangelogOnlyPath, isChangelogOptOutCommit, isChangelogOptOutFromCommit, isChangelogOptOutText, isIgnoredByTerms, isIgnoredCommit, isIgnoredFromCommit, listCommitChangedPaths, listCommitsChangedPathsBatch, listFirstParentHeadHistory, monthKeyFromIsoDate, normalizePathForGit, parseNameOnlyChunkMarkerLogStdout, parsePostRewriteStdin, prefillChangelog, readCommitInfo, readCommitsInfoBatch, readRegistry, remapRegistryRefs, resolveCommitRef, resolveConfig, runGit, runRegistryCleanupAndPersist, runRegistryRemapAndPersist, shortHash, sliceCommitsSinceAnchor, verifyChangelog, writeRegistry };
-//# sourceMappingURL=chunk-YADSVWK4.js.map
-//# sourceMappingURL=chunk-YADSVWK4.js.map
+//# sourceMappingURL=chunk-SQHLGSWO.js.map
+//# sourceMappingURL=chunk-SQHLGSWO.js.map

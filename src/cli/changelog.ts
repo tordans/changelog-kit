@@ -9,19 +9,19 @@ import {
   buildChangelog,
   parsePostRewriteStdin,
   prefillChangelog,
+  type RemapPair,
   resolveConfig,
   runGit,
   runRegistryCleanupAndPersist,
   runRegistryRemapAndPersist,
   shortHash,
   verifyChangelog,
-  type RemapPair,
 } from '../core'
 import {
   anyPhaseSelected,
   canonicalPhaseList,
-  parseChangelogCliArgv,
   type ChangelogPhase,
+  parseChangelogCliArgv,
   type PhaseSelection,
 } from './args'
 
